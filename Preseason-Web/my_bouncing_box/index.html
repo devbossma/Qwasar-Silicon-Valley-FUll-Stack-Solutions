@@ -1,0 +1,64 @@
+<html style="background-color: black">
+    <div
+        id="my_bouncing_box"
+        style="background-color: blue; border-radius: 3px; position: absolute; left: 0px; top: 0px; min-width: 100px; min-height: 100px; text-align: center; font-weight: bold; color: #999;"
+    >
+        Not loaded
+    </div>
+    <script type="text/javascript">
+        const box = document.getElementById('my_bouncing_box');
+        
+        
+        let x = 0;
+        let y = 0;
+        let dirX = 1; 
+        let dirY = 1; 
+        
+        
+        const moveInterval = 300; // 0.3 second
+        const stepSize = 30; 
+
+        
+        function my_bouncing_box() {
+            
+            const boxWidth = box.offsetWidth;
+            const boxHeight = box.offsetHeight;
+            
+            
+            const maxX = window.innerWidth - boxWidth;
+            const maxY = window.innerHeight - boxHeight;
+            
+            
+            x += dirX * stepSize;
+            y += dirY * stepSize;
+            
+            
+            if (x <= 0) {
+                x = 0;
+                dirX = 1;
+            } else if (x >= maxX) {
+                x = maxX;
+                dirX = -1;
+            }
+            
+            if (y <= 0) {
+                y = 0;
+                dirY = 1;
+            } else if (y >= maxY) {
+                y = maxY;
+                dirY = -1;
+            }
+            
+            
+            box.style.left = x + 'px';
+            box.style.top = y + 'px';
+        }
+        
+        
+        
+        box.textContent = 'saber_y';
+        
+        
+        setInterval(my_bouncing_box, moveInterval);
+    </script>
+</html>

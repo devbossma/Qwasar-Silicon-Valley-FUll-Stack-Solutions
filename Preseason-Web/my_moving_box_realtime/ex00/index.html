@@ -1,0 +1,23 @@
+<html>
+<div id="my_box_realtime"
+    style="background-color: red; position: absolute; right: 70; bottom: 70; min-width: 100px; min-height: 100px"></div>
+<script type="text/javascript">
+
+    var totalSteps = 35 * 2;
+    const myBox = document.getElementById("my_box_realtime");
+    var horizontalStep = parseInt(myBox.style.right) / totalSteps;
+    var verticalStep = parseInt(myBox.style.bottom) / totalSteps;
+
+    function my_moving_box() {
+        myBox.style.right = parseInt(myBox.style.right) - horizontalStep;
+        myBox.style.bottom = parseInt(myBox.style.bottom) - verticalStep;
+        if (parseInt(myBox.style.right) <=  0 || parseInt(myBox.style.bottom) <= 0 ) {
+            clearInterval(intervalId);
+        }
+        totalSteps--;
+    }
+    let intervalId = setInterval(my_moving_box, 500);
+
+</script>
+
+</html>

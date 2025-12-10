@@ -1,0 +1,49 @@
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.row {
+    margin: 0;
+}
+.row > div {
+    height:  calc(100vh/3);
+    padding: 0;
+}
+
+.header-box {
+    background-color: #f8a055;
+    border: 2px solid #000;
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.main-box {
+    background-color: #5dbbdb;
+    border: 2px solid #000;
+    border-radius: 8px;
+    padding: 50px;
+    text-align: center;
+}
+
+.sidebar-box {
+    background-color: #e98a8a;
+    border: 2px solid #000;
+    border-radius: 8px;
+    padding: 50px;
+    text-align: center;
+}
+
+.footer-box {
+    background-color: #90c990;
+    border: 2px solid #000;
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+}
+
+h1, h2, h3 {
+    margin: 0;
+}

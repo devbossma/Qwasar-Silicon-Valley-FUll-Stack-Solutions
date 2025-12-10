@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tetris Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="screen active">
+      <div class="welcome-container">
+        <div class="tetris-logo">
+          <img src="Tetris_logo.png" width="200" height="120" />
+        </div>
+        <div class="copyright">
+          <p>Tetris © 1985~2025 Tetris Holding.</p>
+          <p>
+            Tetris logos, Tetris theme song and Tetriminos are trademarks of
+            Tetris Holding.
+          </p>
+          <p>The Tetris trade dress is owned by Tetris Holding.</p>
+          <p>Licensed to The Tetris Company.</p>
+          <p>Tetris Game Design by Alexey Pajitnov.</p>
+          <p>Tetris Logo Design by Roger Dean.</p>
+          <p>All Rights Reserved.</p>
+        </div>
+        <button id="startBtn" class="game-btn start">START GAME</button>
+      </div>
+    </div>
+
+    <!-- Menu Screen -->
+    <div id="menuScreen" class="screen">
+      <div class="menu-container">
+        <h2>SELECT GAME MODE</h2>
+        <div class="menu-options">
+          <button class="menu-btn" data-mode="marathon">MARATHON</button>
+          <button class="menu-btn" data-mode="sprint">SPRINT (40 Lines)</button>
+          <button class="menu-btn" data-mode="ultra">ULTRA (2 Minutes)</button>
+        </div>
+        <button id="backToWelcome" class="game-btn">BACK</button>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+      <div class="game-container">
+        <!-- Left Panel -->
+        <div class="panel left-panel">
+          <div class="info-section">
+            <h3>HOLD</h3>
+            <canvas id="holdCanvas" width="80" height="80"></canvas>
+          </div>
+          <div class="info-section">
+            <h3>LEVEL</h3>
+            <div class="stat-value" id="level">1</div>
+          </div>
+        </div>
+
+        <!-- Center Panel -->
+        <div class="panel center-panel">
+          <div class="canvas-wrapper">
+            <div class="countdown" id="countdown"></div>
+            <canvas id="gameCanvas" width="320" height="640"></canvas>
+          </div>
+          <div class="game-controls">
+            <button id="pauseBtn" class="control-btn">PAUSE</button>
+            <button id="quitBtn" class="control-btn">QUIT</button>
+          </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="panel right-panel">
+          <div class="info-section">
+            <h3>NEXT</h3>
+            <canvas id="nextCanvas" width="80" height="320"></canvas>
+          </div>
+          <div class="info-section">
+            <h3>SCORE</h3>
+            <div class="stat-value" id="score">0</div>
+          </div>
+          <div class="info-section">
+            <h3>LINES</h3>
+            <div class="stat-value" id="lines">0</div>
+          </div>
+          <div class="info-section" id="timerSection" style="display: none">
+            <h3>TIME</h3>
+            <div class="stat-value" id="timer">2:00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pauseOverlay" class="overlay">
+        <div class="overlay-content">
+          <h2>PAUSED</h2>
+          <button id="resumeBtn" class="game-btn">RESUME</button>
+          <button id="restartBtn" class="game-btn">RESTART</button>
+          <button id="menuBtn" class="game-btn">MENU</button>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="gameOverOverlay" class="overlay">
+        <div class="overlay-content">
+          <h2>GAME OVER</h2>
+          <div class="final-stats">
+            <p>Score: <span id="finalScore">0</span></p>
+            <p>Lines: <span id="finalLines">0</span></p>
+            <p>Level: <span id="finalLevel">1</span></p>
+          </div>
+          <button id="playAgainBtn" class="game-btn">PLAY AGAIN</button>
+          <button id="backToMenuBtn" class="game-btn">MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./my_tetris.js"></script>
+  </body>
+</html>

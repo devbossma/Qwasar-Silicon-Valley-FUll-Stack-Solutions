@@ -1,0 +1,75 @@
+<div class="form-container">
+  <h1>Create Your Account</h1>
+  <p class="subtitle">Join BaseCamp and start managing your projects</p>
+
+  <form action="/register" method="post" class="form">
+    <div class="form-group">
+      <label for="username">Full Name</label>
+      <input 
+        type="text" 
+        id="username" 
+        name="username" 
+        required 
+        minlength="2"
+        maxlength="50"
+        placeholder="John Doe"
+        class="form-control"
+        autofocus
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input 
+        type="email" 
+        id="email" 
+        name="email" 
+        required 
+        placeholder="john@example.com"
+        class="form-control"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input 
+        type="password" 
+        id="new_password" 
+        name="password" 
+        required 
+        minlength="6"
+        placeholder="At least 6 characters"
+        class="form-control"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="password_confirmation">Confirm Password</label>
+      <input 
+        type="password" 
+        id="password_confirmation" 
+        name="password_confirmation" 
+        required 
+        minlength="6"
+        placeholder="Re-enter your password"
+        class="form-control"
+      >
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+  </form>
+  <!-- Password Strength Meter -->
+  <div class="form-group">
+      <label>Password Strength</label>
+      <div style="height: 6px; background: var(--bg-tertiary); border-radius: 3px; margin-top: 0.5rem; overflow: hidden;">
+          <div style="height: 100%; width: 0%; background: var(--danger); transition: all 0.3s;" id="password-strength"></div>
+      </div>
+      <small style="color: var(--text-muted); margin-top: 0.25rem; display: block;" id="password-feedback">
+          Enter a password to check strength
+      </small>
+  </div>
+
+  <p class="form-footer">
+    Already have an account? <a href="/login">Sign in</a>
+  </p>
+</div>
